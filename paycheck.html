@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sample Paycheck</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; background: #eef1f5; margin: 0; padding: 24px; color: #222; }
+  .check { max-width: 760px; margin: 0 auto; background: #fff; border: 1px solid #cfd6df; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.08); padding: 28px; }
+  header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #2b6cb0; padding-bottom: 14px; margin-bottom: 18px; }
+  h1 { margin: 0; font-size: 22px; color: #2b6cb0; }
+  .meta { text-align: right; font-size: 13px; line-height: 1.6; }
+  .info { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 24px; font-size: 14px; margin-bottom: 20px; }
+  .info span { color: #666; }
+  h2 { font-size: 15px; margin: 18px 0 6px; text-transform: uppercase; letter-spacing: .5px; color: #444; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 8px 6px; border-bottom: 1px solid #e5e9ef; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  th { background: #f5f7fa; font-weight: 600; }
+  tfoot td { font-weight: 700; border-top: 2px solid #cfd6df; border-bottom: none; }
+  .net { margin-top: 24px; display: flex; justify-content: space-between; align-items: center; background: #ebf8f1; border: 1px solid #9ae6b4; border-radius: 6px; padding: 14px 18px; font-size: 18px; font-weight: 700; color: #22543d; }
+  .note { margin-top: 18px; font-size: 12px; color: #777; text-align: center; }
+  @media print { body { background: #fff; padding: 0; } .check { box-shadow: none; border: none; } }
+</style>
+</head>
+<body>
+<div class="check">
+  <header>
+    <div>
+      <h1>Acme Corporation</h1>
+      <div style="font-size:13px;color:#555">123 Main Street, Springfield, USA</div>
+    </div>
+    <div class="meta">
+      <div><strong>Pay Stub</strong></div>
+      <div>Pay Period: Nov 16 – Nov 30, 2026</div>
+      <div>Pay Date: Dec 1, 2026</div>
+    </div>
+  </header>
+
+  <div class="info">
+    <div><span>Employee:</span> Jane Doe</div>
+    <div><span>Employee ID:</span> EMP-10234</div>
+    <div><span>Department:</span> Engineering</div>
+    <div><span>Pay Frequency:</span> Semi-monthly</div>
+  </div>
+
+  <h2>Earnings</h2>
+  <table>
+    <thead><tr><th>Description</th><th>Hours</th><th>Rate</th><th>Current</th><th>YTD</th></tr></thead>
+    <tbody>
+      <tr><td>Regular Pay</td><td>80.00</td><td>$50.00</td><td>$4,000.00</td><td>$88,000.00</td></tr>
+      <tr><td>Overtime</td><td>5.00</td><td>$75.00</td><td>$375.00</td><td>$3,750.00</td></tr>
+      <tr><td>Bonus</td><td>–</td><td>–</td><td>$250.00</td><td>$2,000.00</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="3">Gross Pay</td><td>$4,625.00</td><td>$93,750.00</td></tr></tfoot>
+  </table>
+
+  <h2>Deductions</h2>
+  <table>
+    <thead><tr><th>Description</th><th>Current</th><th>YTD</th></tr></thead>
+    <tbody>
+      <tr><td>Federal Income Tax</td><td>$740.00</td><td>$15,000.00</td></tr>
+      <tr><td>State Income Tax</td><td>$231.25</td><td>$4,687.50</td></tr>
+      <tr><td>Social Security</td><td>$286.75</td><td>$5,812.50</td></tr>
+      <tr><td>Medicare</td><td>$67.06</td><td>$1,359.38</td></tr>
+      <tr><td>Health Insurance</td><td>$150.00</td><td>$3,300.00</td></tr>
+      <tr><td>401(k) Contribution</td><td>$231.25</td><td>$4,687.50</td></tr>
+    </tbody>
+    <tfoot><tr><td>Total Deductions</td><td>$1,706.31</td><td>$34,846.88</td></tr></tfoot>
+  </table>
+
+  <div class="net"><span>Net Pay</span><span>$2,918.69</span></div>
+  <p class="note">Sample document for demonstration only. Not a real paycheck.</p>
+</div>
+</body>
+</html>
