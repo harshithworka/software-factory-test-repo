@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Form</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        form {
+            background: #fff;
+            padding: 32px;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        h1 { margin: 0 0 24px; font-size: 1.5rem; color: #333; }
+        label { display: block; margin-bottom: 6px; font-size: 0.9rem; color: #555; }
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        input:focus { outline: none; border-color: #667eea; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.25); }
+        button {
+            width: 100%;
+            padding: 12px;
+            border: 0;
+            border-radius: 6px;
+            background: #667eea;
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        button:hover { background: #5568d3; }
+        #result {
+            margin-top: 18px;
+            padding: 12px;
+            background: #f3f4ff;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: #333;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <form id="infoForm">
+        <h1>Personal Information</h1>
+
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Jane Doe" required>
+
+        <label for="place">Place</label>
+        <input type="text" id="place" name="place" placeholder="City or town" required>
+
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob" name="dob" required>
+
+        <label for="salary">Salary</label>
+        <input type="number" id="salary" name="salary" placeholder="50000" min="0" step="0.01" required>
+
+        <button type="submit">Submit</button>
+        <div id="result" role="status"></div>
+    </form>
+
+    <script>
+        const form = document.getElementById('infoForm');
+        const result = document.getElementById('result');
+        document.getElementById('dob').max = new Date().toISOString().split('T')[0];
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const data = Object.fromEntries(new FormData(form));
+            result.textContent = '';
+            const lines = [
+                ['Name', data.name],
+                ['Place', data.place],
+                ['Date of Birth', data.dob],
+                ['Salary', data.salary]
+            ];
+            lines.forEach(([k, v], i) => {
+                if (i) result.appendChild(document.createElement('br'));
+                const b = document.createElement('strong');
+                b.textContent = k + ': ';
+                result.append(b, v);
+            });
+            result.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
